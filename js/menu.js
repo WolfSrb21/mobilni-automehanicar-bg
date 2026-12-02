@@ -1,0 +1,2 @@
+const b=document.querySelector('.menu'),n=document.querySelector('#nav');
+if(b&&n){const toggle=open=>{b.setAttribute('aria-expanded',String(open));n.classList.toggle('open',open);};b.addEventListener('click',()=>toggle(b.getAttribute('aria-expanded')!=='true'));n.addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){toggle(false);b.focus()}});}
