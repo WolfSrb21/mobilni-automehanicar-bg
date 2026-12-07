@@ -40,3 +40,17 @@
     document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.work:not([hidden])').forEach(el=>{el.classList.add('revealed');observer.unobserve(el);if(el.getBoundingClientRect().top<innerHeight&&el.animate)el.animate([{opacity:.5,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:250})})}));
   }
 })();
+
+// Inline photo navigation on featured work cards; full-screen gallery remains available.
+(() => {
+ document.querySelectorAll('.inline-work').forEach(work => {
+  const cover=work.querySelector('.cover'), img=cover?.querySelector('img');
+  const photos=[...work.querySelectorAll('.postphotos a')];
+  if(!img || !photos.length) return;
+  let i=0;
+  const show=n=>{i=(n+photos.length)%photos.length;const a=photos[i], source=a.querySelector('img');cover.href=a.getAttribute('href');img.src=source.getAttribute('src');img.alt=source.alt;const counter=work.querySelector('.inline-counter');if(counter)counter.textContent=`${i+1} / ${photos.length}`;photos.forEach((p,j)=>p.setAttribute('aria-current',String(i===j)));};
+  work.querySelector('.inline-prev')?.addEventListener('click',()=>show(i-1));
+  work.querySelector('.inline-next')?.addEventListener('click',()=>show(i+1));
+  show(0);
+ });
+})();
